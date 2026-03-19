@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Simran 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff6eb4;
+    --yellow: #ffe066;
+    --mint: #6ee7b7;
+    --peach: #ffb347;
+    --blue: #60c0f0;
+    --purple: #c084fc;
+    --bg: #fff9f0;
+    --text: #3d2c2c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 20%, #ffe06644 0%, transparent 30%),
+      radial-gradient(circle at 85% 80%, #ff6eb433 0%, transparent 30%),
+      radial-gradient(circle at 50% 50%, #c084fc22 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .doodles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .doodle {
+    position: absolute;
+    opacity: 0.15;
+    animation: floatDoodle ease-in-out infinite;
+  }
+
+  @keyframes floatDoodle {
+    0%   { transform: translateY(0) rotate(0deg); }
+    50%  { transform: translateY(-18px) rotate(8deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  /* ── LOCK SCREEN ── */
+  #lockScreen {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hint-tab {
+    background: white;
+    border: 2.5px dashed var(--purple);
+    border-radius: 50px;
+    padding: 8px 22px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    color: var(--purple);
+    cursor: pointer;
+    animation: blink 1.6s ease-in-out infinite;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .hint-tab:hover { background: #f5eeff; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.35; }
+  }
+
+  .hint-popup {
+    display: none;
+    background: white;
+    border: 2.5px solid var(--purple);
+    border-radius: 16px;
+    padding: 10px 22px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: var(--text);
+    box-shadow: 3px 3px 0 var(--purple);
+    animation: fadeIn 0.3s ease;
+  }
+
+  .hint-popup.show { display: block; }
+
+  .lock-card {
+    background: white;
+    border-radius: 28px;
+    padding: 40px 36px 36px;
+    box-shadow: 6px 6px 0 var(--peach), 0 0 0 3px var(--peach);
+    text-align: center;
+    max-width: 400px;
+    width: 92vw;
+  }
+
+  .lock-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 10px;
+    animation: wobble 2.2s ease-in-out infinite;
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-6deg); }
+    50%       { transform: rotate(6deg); }
+  }
+
+  .lock-title {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .lock-subtitle {
+    font-size: 0.88rem;
+    color: #aaa;
+    margin-bottom: 28px;
+  }
+
+  .dropdowns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+
+  .dropdown-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dropdown-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ccc;
+  }
+
+  .dropdown-wrap select {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    background: #fff9f0;
+    border: 3px solid #e8d8c8;
+    border-radius: 14px;
+    padding: 10px 8px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    text-align: center;
+    transition: border 0.2s, box-shadow 0.2s;
+    min-width: 76px;
+  }
+
+  .dropdown-wrap select:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #ff6eb430;
+  }
+
+  #selMonth { min-width: 130px; }
+  #selYear  { min-width: 104px; }
+
+  .unlock-btn {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 40px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #b040a0;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .unlock-btn:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #b040a0; }
+  .unlock-btn:active { transform: translate(2px,2px);   box-shadow: 2px 2px 0 #b040a0; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-10px); }
+    40%      { transform: translateX(10px); }
+    60%      { transform: translateX(-8px); }
+    80%      { transform: translateX(8px); }
+  }
+
+  .wrong-shake { animation: shake 0.45s ease !important; }
+
+  .error-msg {
+    min-height: 28px;
+    margin-top: 14px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    color: #e74c3c;
+    font-weight: 600;
+  }
+
+  /* ── APP SCREEN ── */
+  #appScreen {
+    display: none;
+    position: relative;
+    z-index: 10;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 24px 16px;
+    animation: fadeIn 0.8s ease;
+  }
+
+  #appScreen.active { display: flex; }
+
+  .app-header {
+    font-family: 'Caveat', cursive;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+  }
+
+  .app-header span {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .compliment-card {
+    background: white;
+    border-radius: 28px;
+    padding: 40px 30px;
+    max-width: 420px;
+    width: 92vw;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+
+  .card-pink   { box-shadow: 6px 6px 0 var(--pink),   0 0 0 3px var(--pink); }
+  .card-yellow { box-shadow: 6px 6px 0 #e6c800,        0 0 0 3px #e6c800; }
+  .card-mint   { box-shadow: 6px 6px 0 #2dd4a0,        0 0 0 3px #2dd4a0; }
+  .card-peach  { box-shadow: 6px 6px 0 var(--peach),   0 0 0 3px var(--peach); }
+  .card-blue   { box-shadow: 6px 6px 0 #2090d0,        0 0 0 3px #2090d0; }
+  .card-purple { box-shadow: 6px 6px 0 #a040e0,        0 0 0 3px #a040e0; }
+
+  .compliment-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 16px;
+    display: block;
+    animation: pop 0.4s cubic-bezier(0.36,0.07,0.19,0.97);
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(0.4) rotate(-10deg); opacity: 0; }
+    70%  { transform: scale(1.2) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .compliment-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.45;
+    animation: slideUp 0.35s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .doodle-btn {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .doodle-btn svg {
+    display: block;
+    transition: transform 0.15s;
+    filter: drop-shadow(4px 4px 0px rgba(180,60,160,0.3));
+  }
+
+  .doodle-btn:hover svg  { transform: scale(1.07) rotate(-3deg); }
+  .doodle-btn:active svg { transform: scale(0.95) rotate(3deg); }
+
+  .btn-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .counter {
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    color: #ccc;
+    min-height: 22px;
+  }
+
+  .float-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.6rem;
+    animation: floatUp 1.3s ease-out forwards;
+    z-index: 999;
+  }
+
+  @keyframes floatUp {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-130px) scale(1.6); }
+  }
+</style>
+</head>
+<body>
+
+<div class="doodles" id="doodles"></div>
+
+<!-- ── LOCK SCREEN ── -->
+<div id="lockScreen">
+  <div class="hint-tab" onclick="toggleHint()">✨ click me for a hint</div>
+  <div class="hint-popup" id="hintPopup">💡 The day we first met</div>
+
+  <div class="lock-card" id="lockCard">
+    <span class="lock-icon">🔒</span>
+    <div class="lock-title">Something special awaits...</div>
+    <div class="lock-subtitle">Pick the date to unlock</div>
+
+    <div class="dropdowns">
+      <div class="dropdown-wrap">
+        <span class="dropdown-label">Day</span>
+        <select id="selDay"></select>
+      </div>
+      <div class="dropdown-wrap">
+        <span class="dropdown-label">Month</span>
+        <select id="selMonth"></select>
+      </div>
+      <div class="dropdown-wrap">
+        <span class="dropdown-label">Year</span>
+        <select id="selYear"></select>
+      </div>
+    </div>
+
+    <button class="unlock-btn" onclick="tryUnlock()">Unlock 🔓</button>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+</div>
+
+<!-- ── COMPLIMENT SCREEN ── -->
+<div id="appScreen">
+  <div class="app-header">Hey <span>Simran</span> ✨</div>
+
+  <div class="compliment-card card-pink" id="complimentCard">
+    <span class="compliment-emoji" id="complimentEmoji">💛</span>
+    <div class="compliment-text" id="complimentText">Tap the button to get your compliment!</div>
+  </div>
+
+  <button class="doodle-btn" onclick="newCompliment()">
+    <svg width="210" height="72" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 22 Q10 10 24 8 Q66 2 105 5 Q144 2 186 8 Q200 10 198 22 L200 52 Q200 64 186 64 Q144 68 105 65 Q66 68 24 64 Q10 64 12 52 Z"
+        fill="url(#btnGrad)" stroke="#b040a0" stroke-width="2.5"/>
+      <defs>
+        <linearGradient id="btnGrad" x1="0" y1="0" x2="210" y2="72" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ff6eb4"/>
+          <stop offset="100%" stop-color="#c084fc"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="btn-label">✨ compliment me!</span>
+  </button>
+
+  <div class="counter" id="counter"></div>
+</div>
+
+<script>
+// ── DOODLES ──
+const doodleEmojis = ['⭐','🌸','💛','✨','🌈','🎀','🍀','💫','🌻','🎵','🦋','🌟'];
+const doodlesEl = document.getElementById('doodles');
+for (let i = 0; i < 20; i++) {
+  const d = document.createElement('div');
+  d.className = 'doodle';
+  d.textContent = doodleEmojis[i % doodleEmojis.length];
+  d.style.left = Math.random() * 100 + '%';
+  d.style.top  = Math.random() * 100 + '%';
+  d.style.animationDuration = (3 + Math.random() * 4) + 's';
+  d.style.animationDelay   = (Math.random() * 3) + 's';
+  d.style.fontSize = (1.1 + Math.random() * 1.5) + 'rem';
+  doodlesEl.appendChild(d);
+}
+
+// ── DROPDOWNS ──
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const selDay   = document.getElementById('selDay');
+const selMonth = document.getElementById('selMonth');
+const selYear  = document.getElementById('selYear');
+
+let o = document.createElement('option');
+o.value = ''; o.textContent = 'Day'; o.disabled = true; o.selected = true;
+selDay.appendChild(o);
+for (let d = 1; d <= 31; d++) {
+  const opt = document.createElement('option');
+  opt.value = String(d).padStart(2,'0');
+  opt.textContent = d;
+  selDay.appendChild(opt);
+}
+
+o = document.createElement('option');
+o.value = ''; o.textContent = 'Month'; o.disabled = true; o.selected = true;
+selMonth.appendChild(o);
+months.forEach((m, i) => {
+  const opt = document.createElement('option');
+  opt.value = String(i + 1).padStart(2,'0');
+  opt.textContent = m;
+  selMonth.appendChild(opt);
+});
+
+o = document.createElement('option');
+o.value = ''; o.textContent = 'Year'; o.disabled = true; o.selected = true;
+selYear.appendChild(o);
+for (let y = 2020; y <= 2030; y++) {
+  const opt = document.createElement('option');
+  opt.value = String(y);
+  opt.textContent = y;
+  selYear.appendChild(opt);
+}
+
+// ── HINT ──
+function toggleHint() {
+  document.getElementById('hintPopup').classList.toggle('show');
+}
+
+// ── UNLOCK ──
+function tryUnlock() {
+  const dd = selDay.value;
+  const mm = selMonth.value;
+  const yy = selYear.value;
+
+  if (!dd || !mm || !yy) {
+    document.getElementById('errorMsg').textContent = 'Pick a full date first 😄';
+    setTimeout(() => document.getElementById('errorMsg').textContent = '', 2500);
+    return;
+  }
+
+  if (dd === '06' && mm === '01' && yy === '2026') {
+    document.getElementById('lockScreen').style.display = 'none';
+    const app = document.getElementById('appScreen');
+    app.style.display = 'flex';
+    newCompliment();
+  } else {
+    const card = document.getElementById('lockCard');
+    card.classList.remove('wrong-shake');
+    void card.offsetWidth;
+    card.classList.add('wrong-shake');
+    const wrongMsgs = ['Yaad nahi kab mile? 😔', 'Maar khayegi huh 😂'];
+    document.getElementById('errorMsg').textContent = wrongMsgs[Math.floor(Math.random() * wrongMsgs.length)];
+    setTimeout(() => document.getElementById('errorMsg').textContent = '', 2800);
+  }
+}
+
+// ── COMPLIMENTS ──
+const compliments = [
+  { text: "Simran, you are genuinely one of the best humans I've ever met. No cap.", emoji: "💛" },
+  { text: "I like your tikli. Like, a lot.", emoji: "✨" },
+  { text: "Thank you for being such a good human to me. Seriously.", emoji: "🤍" },
+  { text: "You are SO caring and I notice it every single time. Don't stop being you.", emoji: "🌸" },
+  { text: "I am proud of you. Whatever you're doing, wherever you are — I'm proud.", emoji: "🌟" },
+  { text: "I know you love me hehehe 😏 Don't even try to deny it.", emoji: "😌" },
+  { text: "Kiss me already. We both know you want to.", emoji: "💋" },
+  { text: "You make ordinary days feel like something worth remembering.", emoji: "🌈" },
+  { text: "Maar khayega huh? Worth it if it means you're touching me 😌", emoji: "😂" },
+  { text: "You have this way of making everything feel okay. It's a superpower honestly.", emoji: "🦋" },
+  { text: "I genuinely cannot get enough of talking to you.", emoji: "📱" },
+  { text: "The way your eyes talk before your mouth does 👀 I see you.", emoji: "👀" },
+  { text: "You're the kind of person people feel lucky to know. And I feel luckiest.", emoji: "🍀" },
+  { text: "10/10 human. Verified by Sid. No further questions.", emoji: "✅" },
+  { text: "You laugh and suddenly the whole room is a better place. It's unfair how cute that is.", emoji: "😭" },
+  { text: "I think about our conversations at random hours and just smile like an idiot.", emoji: "🥹" },
+  { text: "Honestly? You're the best part of my day most days. There I said it.", emoji: "💛" },
+  { text: "The way you care about people without being asked... yeah I noticed. I always notice.", emoji: "🌻" },
+  { text: "You're genuinely hilarious and I refuse to let you forget that.", emoji: "😂" },
+  { text: "I keep finding new things to like about you and it's getting out of hand.", emoji: "🎯" },
+  { text: "You make being vulnerable feel safe. That's a gift not everyone has.", emoji: "🤍" },
+  { text: "Maar khayega is literally my love language at this point 😭", emoji: "😭" },
+  { text: "The tikli stays on my mind rent free. Just so you know.", emoji: "✨" },
+  { text: "You're the kind of person songs get written about. Lucky for you, I can't sing.", emoji: "🎵" },
+  { text: "I didn't know someone could be this easy to be around. You ruined the standard.", emoji: "🌸" },
+  { text: "I'm convinced you were specifically designed to make my life better.", emoji: "💫" },
+  { text: "You're the main character and you don't even know it. Iconic honestly.", emoji: "⭐" },
+  { text: "The world is genuinely a nicer place with you in it. Scientifically proven. By me.", emoji: "🌍" },
+  { text: "You're so unapologetically yourself and I find that wildly attractive ngl.", emoji: "🔥" },
+  { text: "Even on days when everything's a mess, you somehow hold it together. How???", emoji: "💪" },
+  { text: "You have good taste. In everything. Especially people. (Hi it's me.)", emoji: "😏" },
+  { text: "Simran I am so so glad 6th January happened.", emoji: "🎀" },
+  { text: "You deserve every good thing coming your way. All of it. No exceptions.", emoji: "🌟" },
+  { text: "The way you make me feel understood without trying... I could cry honestly.", emoji: "🥹" },
+  { text: "You're delightfully chaotic and I mean that as the highest compliment.", emoji: "🌈" },
+  { text: "I like you a lot. There I said it.", emoji: "💛" },
+  { text: "Great tits BTW.", emoji: "😌" },
+];
+
+const colors = ['card-pink','card-yellow','card-mint','card-peach','card-blue','card-purple'];
+let shuffled = [];
+let count = 0;
+
+function getNext() { if (shuffled.length === 0) { shuffled = [...Array(compliments.length).keys()]; for (let i = shuffled.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]; } } return shuffled.pop(); }
+
+function newCompliment() {
+  const idx = getNext();
+  const c = compliments[idx];
+
+  const card = document.getElementById('complimentCard');
+  card.style.opacity = '0';
+  card.style.transform = 'scale(0.95)';
+
+  setTimeout(() => {
+    document.getElementById('complimentEmoji').textContent = c.emoji;
+    document.getElementById('complimentText').textContent = c.text;
+    card.className = 'compliment-card ' + colors[Math.floor(Math.random() * colors.length)];
+    card.style.opacity = '1';
+    card.style.transform = 'scale(1)';
+    card.style.transition = 'opacity 0.3s, transform 0.3s';
+    count++;
+    document.getElementById('counter').textContent = count > 1 ? `compliment #${count} 💌` : '';
+  }, 200);
+
+  spawnHearts();
+}
+
+function spawnHearts() {
+  const hearts = ['💛','✨','🌸','💫','🎀','🦋'];
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = (20 + Math.random() * 60) + 'vw';
+      h.style.top  = '72vh';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1400);
+    }, i * 130);
+  }
+}
+</script>
+</body>
+</html>
